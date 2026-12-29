@@ -124,6 +124,8 @@ Tool-capable model IDs can be tried with the following coding agents through Mua
 | Claude Code | `https://api.muapi.ai/anthropic` — Anthropic Messages | [Setup](integrations.md#claude-code) |
 | OpenCode | `https://api.muapi.ai/v1` — OpenAI Chat Completions | [Setup](integrations.md#opencode) |
 
+> Tip: Need to assemble and validate an `opencode.json` provider/model config locally without uploading API keys? Try the free browser-local [Alook OpenCode Config Generator](https://alook.ai/tools/opencode-config-generator).
+
 Before using an agent on a real project:
 
 - Try the shared task in [agent-scenarios.md](agent-scenarios.md) in a throwaway directory.
