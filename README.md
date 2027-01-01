@@ -155,6 +155,35 @@ The runner checks the live Muapi text-model list and, by default, requires `capa
 
 Use `--allow-no-tools` only for text-only comparisons. To select another trusted Muapi environment, set `MUAPI_BASE_URL` to its API root ending in `/v1`. The API key is read from the environment and is not written to results.
 
+## Try a model with OpenRouter
+
+The one-prompt example uses OpenRouter's official Python SDK and Python 3.10+. Install its optional dependency:
+
+```bash
+python -m pip install -r requirements-openrouter.txt
+```
+
+Create an API key at [openrouter.ai/keys](https://openrouter.ai/keys), then set `OPENROUTER_API_KEY` in the shell where you will run the example. In PowerShell, enter it without echoing the key:
+
+```powershell
+$secureKey = Read-Host -AsSecureString "OpenRouter API key"
+$env:OPENROUTER_API_KEY = [System.Net.NetworkCredential]::new("", $secureKey).Password
+```
+
+In bash, enter it without echoing the key:
+
+```bash
+read -rsp "OpenRouter API key: " OPENROUTER_API_KEY; export OPENROUTER_API_KEY; echo
+```
+
+Send one prompt using an OpenRouter model slug (the default is `anthropic/claude-opus-5.5`):
+
+```bash
+python scripts/openrouter_chat.py --model anthropic/claude-opus-5.5 "Explain what this project does in one sentence."
+```
+
+Choose another current slug from the [OpenRouter model catalog](https://openrouter.ai/models). The key is read only from the environment, is never written by the script, and `.env` files are ignored by Git. Requests may incur charges according to the selected model's pricing.
+
 ## Contribute a model or result
 
 This is a curated directory, so entries should have a clear programming use case and verifiable source information. Contributions may cover hosted APIs or downloadable models; keep those access types distinct.
